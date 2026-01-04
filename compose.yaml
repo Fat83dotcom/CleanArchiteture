@@ -1,0 +1,18 @@
+﻿services:
+  clean_architeture.db:
+    image: postgres:15-alpine
+    container_name: clean_architeture_postgres
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=Dev_StrongPass!2025
+      - POSTGRES_DB=CleanDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./.containers/db:/var/lib/postgresql/data # Persistência de dados
+    networks:
+      - network
+
+networks:
+  network:
+    driver: bridge

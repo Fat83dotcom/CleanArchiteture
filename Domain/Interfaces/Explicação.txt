@@ -1,0 +1,1 @@
+São essas interfaces que criam o vínculo da camada Domain com outras camadas
