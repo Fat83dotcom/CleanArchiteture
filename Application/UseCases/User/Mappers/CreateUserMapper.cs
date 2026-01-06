@@ -1,6 +1,7 @@
+using Application.UseCases.User.Dtos;
 using AutoMapper;
 
-namespace Application.UseCases.User.Create;
+namespace Application.UseCases.User.Mappers;
 
 public class CreateUserMapper : Profile
 {

@@ -1,3 +1,4 @@
+using Application.UseCases.User.Dtos;
 using AutoMapper;
 using Domain.Interfaces;
 using MediatR;

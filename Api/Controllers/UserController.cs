@@ -1,5 +1,5 @@
-using Application.UseCases.User.Create;
-using Domain.Entities;
+using Application.UseCases.User.Dtos;
+using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,14 +7,22 @@ namespace Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UserApi(IMediator mediator) : ControllerBase
+public class UserController(IMediator mediator) : ControllerBase
 {
     [HttpPost]
     public async Task<IActionResult> Create(
         CreateUserRequest request, CancellationToken cancellationToken
     )
     {
-        var result = await mediator.Send(request, cancellationToken);
-        return Ok(result);
+        try
+        {
+            var result = await mediator.Send(request, cancellationToken);
+            return Ok(result);
+        }
+        catch (ValidationException e)
+        {
+            return BadRequest(e.Message);
+        }
+        
     }
 }
